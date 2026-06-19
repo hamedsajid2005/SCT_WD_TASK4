@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-left">
+        <h1>📋 Task Manager</h1>
+        <p class="subtitle">Plan, organize, and track your daily tasks efficiently</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="task-input-section card">
+        <form id="task-form" aria-label="Add or edit task">
+          <div class="row">
+            <div class="input-group full">
+              <label for="task-name">Task</label>
+              <input type="text" id="task-name" placeholder="What needs to be done?" required>
+            </div>
+          </div>
+          <div class="row compact-row">
+            <div class="input-group small">
+              <label for="task-date">📅 Due Date</label>
+              <input type="date" id="task-date" aria-label="Due date">
+            </div>
+            <div class="input-group small">
+              <label for="task-time">⏰ Due Time</label>
+              <input type="time" id="task-time" aria-label="Due time">
+            </div>
+          </div>
+          <div class="row actions">
+            <button type="submit" id="add-btn" class="btn primary">Add Task</button>
+            <button type="button" id="clear-btn" class="btn ghost clear">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="stats-filters">
+        <div class="stats card">
+          <div class="stat">
+            <div class="stat-value" id="total-count">0</div>
+            <div class="stat-label">📊 Total Tasks</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="completed-count">0</div>
+            <div class="stat-label">✅ Completed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="pending-count">0</div>
+            <div class="stat-label">⏳ Pending</div>
+          </div>
+        </div>
+
+        <div class="filters card">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+      </section>
+
+      <section class="task-list-section">
+        <div id="task-list" class="task-list">
+          <!-- Task cards will be injected here -->
+        </div>
+        <div id="empty-state" class="empty-state card">
+          <p>📋 No tasks available. Create your first task and start organizing your day.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>© 2026 Task Manager • Created by Mohammed Hamedullah Sajid</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
